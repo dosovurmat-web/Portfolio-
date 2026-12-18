@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beksultan Kubanychbekov — Portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of Beksultan Kubanychbekov, a student and young entrepreneur from Bishkek, Kyrgyzstan. Shows his four-step rise at a restaurant from waiter to administrator, his school reselling business, a planned online clothing store, projects, achievements, skills and languages. Similar to a student resume site or personal CV page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Manrope:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#eef2f4; --surface:#ffffff; --ink:#10282f; --muted:#51666d; --line:#cfdadd;
+  --accent:#f0b400; --accent-ink:#10282f; --step:#10282f; --step-ink:#ffffff; --red:#c8102e;
+  --head:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Manrope","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c1a1f; --surface:#142a31; --ink:#e8f0f2; --muted:#9db3b9; --line:#27424a;
+    --step:#f0b400; --step-ink:#10282f; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c1a1f; --surface:#142a31; --ink:#e8f0f2; --muted:#9db3b9; --line:#27424a;
+  --step:#f0b400; --step-ink:#10282f; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--body);-webkit-text-size-adjust:100%}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0}
+section{padding:56px 0 0}
+h2{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;margin-bottom:8px}
+.lead{color:var(--muted);max-width:60ch;margin:0 0 28px}
+
+/* hero */
+.hero{padding:64px 0 8px}
+.hero h1{font-size:clamp(2.6rem,9vw,5.4rem);font-weight:800;letter-spacing:-.03em}
+.hero p{font-size:1.15rem;max-width:56ch;margin:20px 0 0}
+.hero .sun{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--accent);margin-right:10px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+.tags li{border:1.5px solid var(--ink);border-radius:999px;padding:4px 14px;font-weight:500;font-size:.95rem}
+
+/* staircase */
+.stairs{display:grid;grid-template-columns:repeat(4,1fr);align-items:end;gap:0;margin:0;padding:0;list-style:none}
+.stairs li{background:var(--step);color:var(--step-ink);padding:18px 16px;display:flex;flex-direction:column;justify-content:flex-end;border-right:2px solid var(--bg)}
+.stairs li:nth-child(1){min-height:120px}
+.stairs li:nth-child(2){min-height:180px}
+.stairs li:nth-child(3){min-height:240px}
+.stairs li:nth-child(4){min-height:300px;background:var(--accent);color:var(--accent-ink)}
+.stairs b{font-family:var(--head);font-size:1.3rem;line-height:1.15}
+.stairs span{font-size:.9rem;opacity:.85;margin-top:4px}
+.note{margin:20px 0 0;max-width:62ch}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--accent);padding:22px}
+.card h3{font-size:1.3rem;margin-bottom:4px}
+.meta{color:var(--muted);font-size:.92rem;margin:0 0 10px}
+.card ul{margin:0;padding-left:1.1em}
+.card li{margin:4px 0}
+.status{display:inline-block;background:var(--red);color:#fff;font-size:.8rem;font-weight:700;padding:2px 10px;border-radius:999px;margin-left:8px;vertical-align:middle}
+
+/* timeline-style list */
+.list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.list li{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.list time{color:var(--muted);font-weight:500}
+.list strong{font-family:var(--head);font-size:1.1rem}
+.list p{margin:2px 0 0}
+
+/* skills */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px}
+.cols h3{font-size:1.15rem;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{background:var(--surface);border:1px solid var(--line);padding:4px 12px;font-size:.95rem}
+.langs{margin:0;padding:0;list-style:none}
+.langs li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0}
+.langs span{color:var(--muted)}
+
+/* contact */
+.contact{margin:56px 0 0;background:var(--step);color:var(--step-ink);padding:40px 0 48px}
+.contact h2{margin-bottom:12px}
+.contact a{font-size:1.15rem;font-weight:700;display:block;margin:6px 0;width:fit-content}
+footer{padding:20px 0 28px;color:var(--muted);font-size:.9rem}
+
+@media (max-width:640px){
+  .stairs{grid-template-columns:1fr;gap:6px}
+  .stairs li{min-height:0 !important;border-right:0;padding:14px 16px}
+  .stairs li:nth-child(2){margin-left:5%}
+  .stairs li:nth-child(3){margin-left:10%}
+  .stairs li:nth-child(4){margin-left:15%}
+  .list li{grid-template-columns:1fr;gap:2px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto !important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>Beksultan Kubanychbekov</h1>
+    <p><span class="sun" aria-hidden="true"></span>Student and young entrepreneur from Bishkek, Kyrgyzstan. I learned hospitality from the floor up, I have been selling since school, and I am now preparing to launch my own online clothing store.</p>
+    <ul class="tags">
+      <li>Entrepreneurship</li><li>Business</li><li>Leadership</li><li>Personal development</li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <h2>From waiter to administrator in four months</h2>
+    <p class="lead">Oasis Residency, hospitality, May–July 2026. A new role each month, each with more responsibility.</p>
+    <ol class="stairs">
+      <li><b>Waiter</b><span>Month 1</span></li>
+      <li><b>Senior Waiter</b><span>Month 2</span></li>
+      <li><b>Bartender</b><span>Month 3</span></li>
+      <li><b>Administrator</b><span>Month 4</span></li>
+    </ol>
+    <p class="note">As administrator I took on managing responsibilities and showed reliability, initiative and a willingness to take charge.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Business</h2>
+    <p class="lead">Selling is something I have practiced for years and now want to do at a bigger scale.</p>
+    <div class="grid">
+      <article class="card">
+        <h3>Online clothing store<span class="status">In development</span></h3>
+        <p class="meta">Bishkek, Kyrgyzstan</p>
+        <ul>
+          <li>Sourcing clothing from China to sell in Bishkek.</li>
+          <li>Plan to add sourcing from Turkey once I have built up enough capital.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Student reseller</h3>
+        <p class="meta">Grades 7–9</p>
+        <ul>
+          <li>Resold food and clothing at school, buying from affordable sources and selling to students.</li>
+          <li>Learned sourcing, pricing, sales and customer communication in practice.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Leadership, volunteering and projects</h2>
+    <ul class="list" style="margin-top:20px">
+      <li><time datetime="2025-04-23">23 April 2025</time><div><strong>Debate event organizer, Sapat School</strong><p>Organized debate events with students from schools in Bishkek and nearby cities.</p></div></li>
+      <li><time datetime="2026-04-16">16 April 2026</time><div><strong>Physics project: “Air Cannon”</strong><p>Explored how air moves, and the principles of airflow and ventilation.</p></div></li>
+      <li><time datetime="2026-05-08">8 May 2026</time><div><strong>Volunteer, Interact</strong><p>Took part in volunteering activities through Interact.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Achievements</h2>
+    <ul class="list" style="margin-top:20px">
+      <li><time datetime="2023-07-10">10 July 2023</time><div><strong>Second place, international mental arithmetic Olympiad</strong></div></li>
+      <li><time>2025–2026</time><div><strong>Russian-language Olympiad</strong><p>Participated in Olympiad activities.</p></div></li>
+      <li><time>2022–2023</time><div><strong>School football tournament finals</strong><p>Reached the finals in Grades 7 and 8. The team placed second both years.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Skills and languages</h2>
+    <div class="cols" style="margin-top:20px">
+      <div>
+        <h3>Core skills</h3>
+        <ul class="chips">
+          <li>Leadership</li><li>Responsibility</li><li>Communication</li><li>Teamwork</li><li>Event organization</li><li>Independent learning</li><li>Research and analysis</li><li>Writing</li><li>Video editing</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Tools</h3>
+        <ul class="chips">
+          <li>PowerPoint</li><li>Excel</li><li>Canva</li><li>CapCut</li><li>Photoshop</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Languages</h3>
+        <ul class="langs">
+          <li>Kyrgyz <span>Native</span></li>
+          <li>Russian <span>Native</span></li>
+          <li>English <span>Advanced</span></li>
+          <li>Turkish <span>Intermediate</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Education and interests</h2>
+    <div class="grid" style="margin-top:20px">
+      <article class="card">
+        <h3>Light Academy</h3>
+        <p class="meta">Bishkek, Kyrgyzstan · Grade 11</p>
+        <ul>
+          <li>Strongest subjects: English, Russian and Mathematics.</li>
+          <li>Grades of 4s and 5s from Grades 7 to 11, all 5s in Grade 10.</li>
+          <li>Previously at Sapat School.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Beyond class</h3>
+        <ul>
+          <li>Courses: English and IELTS preparation, mathematics.</li>
+          <li>Independent study in physics and chemistry.</li>
+          <li>Interests: football, reading, entrepreneurship, science, language learning.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <a href="mailto:dosovurmat@gmail.com">dosovurmat@gmail.com</a>
+    <a href="tel:0880132310">0880 132 310</a>
+  </div>
+</div>
+<footer><div class="wrap">Beksultan Kubanychbekov, Bishkek, Kyrgyzstan</div></footer>
+</body>
+</html>
